@@ -1,0 +1,35 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beginner-html-site
+  labels:
+    app: beginner-html-site
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: beginner-html-site
+  template:
+    metadata:
+      labels:
+        app: beginner-html-site
+    spec:
+      containers:
+        - name: website
+          image: rdhanushgowda30/beginner-html-site-styled:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "32Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "250m"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
